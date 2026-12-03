@@ -1,0 +1,836 @@
+{
+  "info": {
+    "name": "IT4409 Fullstack RBAC - T01 to T24",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection kiểm thử đầy đủ 24 test case bắt buộc T01-T24 cho bài tập Fullstack RBAC. Điền seedPassword (trùng với SEED_PASSWORD trên server) vào Collection Variables trước khi chạy."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001/api/v1" },
+    { "key": "seedPassword", "value": "" },
+    { "key": "saToken", "value": "" },
+    { "key": "umToken", "value": "" },
+    { "key": "audToken", "value": "" },
+    { "key": "memToken", "value": "" },
+    { "key": "aToken", "value": "" },
+    { "key": "saRoleId", "value": "" },
+    { "key": "umRoleId", "value": "" },
+    { "key": "audRoleId", "value": "" },
+    { "key": "memRoleId", "value": "" },
+    { "key": "troGiangRoleId", "value": "" },
+    { "key": "umUserId", "value": "" },
+    { "key": "aUserId", "value": "" },
+    { "key": "createdUserId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "00. Setup - Login super-admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login super-admin 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('saToken', pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"grantType\":\"password\",\"email\":\"gv.admin@hust.edu.vn\",\"password\":\"{{seedPassword}}\"}"
+        },
+        "url": "{{baseUrl}}/auth/tokens"
+      }
+    },
+    {
+      "name": "00. Setup - Login user-manager",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login user-manager 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('umToken', pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"grantType\":\"password\",\"email\":\"gv.manager@hust.edu.vn\",\"password\":\"{{seedPassword}}\"}"
+        },
+        "url": "{{baseUrl}}/auth/tokens"
+      }
+    },
+    {
+      "name": "00. Setup - Get user-manager /me",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('GET /me 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('umUserId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{umToken}}" }],
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "00. Setup - Login auditor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login auditor 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('audToken', pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"grantType\":\"password\",\"email\":\"gv.auditor@hust.edu.vn\",\"password\":\"{{seedPassword}}\"}"
+        },
+        "url": "{{baseUrl}}/auth/tokens"
+      }
+    },
+    {
+      "name": "00. Setup - Login member",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login member 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('memToken', pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"grantType\":\"password\",\"email\":\"gv.member@hust.edu.vn\",\"password\":\"{{seedPassword}}\"}"
+        },
+        "url": "{{baseUrl}}/auth/tokens"
+      }
+    },
+    {
+      "name": "00. Setup - Login user A (for T15)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login user A 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('aToken', pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"grantType\":\"password\",\"email\":\"20235001@sis.hust.edu.vn\",\"password\":\"{{seedPassword}}\"}"
+        },
+        "url": "{{baseUrl}}/auth/tokens"
+      }
+    },
+    {
+      "name": "00. Setup - Get user A /me",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('GET /me user A 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('aUserId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{aToken}}" }],
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "00. Setup - Load Roles IDs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('GET /roles 200', () => pm.response.to.have.status(200));",
+              "const roles = pm.response.json().data;",
+              "const byCode = Object.fromEntries(roles.map(r => [r.code, r.id]));",
+              "pm.collectionVariables.set('saRoleId', byCode['super-admin']);",
+              "pm.collectionVariables.set('umRoleId', byCode['user-manager']);",
+              "pm.collectionVariables.set('audRoleId', byCode['auditor']);",
+              "pm.collectionVariables.set('memRoleId', byCode['member']);",
+              "pm.collectionVariables.set('troGiangRoleId', byCode['tro-giang']);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{saToken}}" }],
+        "url": "{{baseUrl}}/roles?limit=100"
+      }
+    },
+    {
+      "name": "T01 - GET /users no token -> 401 UNAUTHENTICATED",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T01 status 401', () => pm.response.to.have.status(401));",
+              "pm.test('T01 code UNAUTHENTICATED', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "T02 - GET /users member -> 403 FORBIDDEN",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T02 status 403', () => pm.response.to.have.status(403));",
+              "pm.test('T02 code FORBIDDEN', () => pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{memToken}}" }],
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "T03 - GET /users paging & sort -> 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T03 status 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('T03 meta valid', () => { pm.expect(j.meta.page).to.eql(2); pm.expect(j.meta.limit).to.eql(3); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{audToken}}" }],
+        "url": "{{baseUrl}}/users?page=2&limit=3&sort=fullName"
+      }
+    },
+    {
+      "name": "T04 - GET /users search & filter -> 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T04 status 200', () => pm.response.to.have.status(200));",
+              "pm.test('T04 all active', () => pm.expect(pm.response.json().data.every(u => u.status === 'active')).to.be.true);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{audToken}}" }],
+        "url": "{{baseUrl}}/users?q=nguyen&status=active"
+      }
+    },
+    {
+      "name": "T05 - GET /users limit=500 -> 400 INVALID_QUERY_PARAMETER",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T05 status 400', () => pm.response.to.have.status(400));",
+              "pm.test('T05 code INVALID_QUERY_PARAMETER', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_QUERY_PARAMETER'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{audToken}}" }],
+        "url": "{{baseUrl}}/users?limit=500"
+      }
+    },
+    {
+      "name": "T06 - POST /users valid -> 201",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T06 status 201', () => pm.response.to.have.status(201));",
+              "pm.test('T06 has Location', () => pm.response.to.have.header('Location'));",
+              "const j = pm.response.json();",
+              "pm.test('T06 no passwordHash', () => pm.expect(j.passwordHash).to.be.undefined);",
+              "pm.collectionVariables.set('createdUserId', j.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{umToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"postman.test@sis.hust.edu.vn\",\"fullName\":\"Postman Test\",\"phone\":\"+84988777666\",\"password\":\"{{seedPassword}}\",\"roleIds\":[\"{{memRoleId}}\"]}"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "T07 - POST /users duplicate email -> 409 EMAIL_ALREADY_EXISTS",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T07 status 409', () => pm.response.to.have.status(409));",
+              "pm.test('T07 code EMAIL_ALREADY_EXISTS', () => pm.expect(pm.response.json().error.code).to.eql('EMAIL_ALREADY_EXISTS'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{umToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"postman.test@sis.hust.edu.vn\",\"fullName\":\"Dup\",\"password\":\"{{seedPassword}}\"}"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "T08 - POST /users weak password -> 400 WEAK_PASSWORD",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T08 status 400', () => pm.response.to.have.status(400));",
+              "pm.test('T08 issue WEAK_PASSWORD', () => pm.expect(pm.response.json().error.details.some(d => d.issue === 'WEAK_PASSWORD')).to.be.true);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{umToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"weak.test@sis.hust.edu.vn\",\"fullName\":\"Weak\",\"password\":\"123\"}"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "T09 - POST /users privilege escalation -> 403 PRIVILEGE_ESCALATION",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T09 status 403', () => pm.response.to.have.status(403));",
+              "pm.test('T09 code PRIVILEGE_ESCALATION', () => pm.expect(pm.response.json().error.code).to.eql('PRIVILEGE_ESCALATION'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{umToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"esc.test@sis.hust.edu.vn\",\"fullName\":\"Escalation\",\"password\":\"{{seedPassword}}\",\"roleIds\":[\"{{saRoleId}}\"]}"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "T10 - PATCH /users/:id phone -> 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T10 status 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('T10 phone updated & fullName kept', () => { pm.expect(j.phone).to.eql('+84911222333'); pm.expect(j.fullName).to.eql('Postman Test'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{umToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"phone\":\"+84911222333\"}"
+        },
+        "url": "{{baseUrl}}/users/{{createdUserId}}"
+      }
+    },
+    {
+      "name": "T11 - PATCH /users/:id roles -> 400 FIELD_NOT_ALLOWED",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T11 status 400', () => pm.response.to.have.status(400));",
+              "pm.test('T11 issue FIELD_NOT_ALLOWED', () => pm.expect(pm.response.json().error.details.some(d => d.issue === 'FIELD_NOT_ALLOWED')).to.be.true);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{umToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"roles\":[\"{{saRoleId}}\"]}"
+        },
+        "url": "{{baseUrl}}/users/{{createdUserId}}"
+      }
+    },
+    {
+      "name": "T12 - PATCH /users/<self> locked -> 403 SELF_ACTION_FORBIDDEN",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T12 status 403', () => pm.response.to.have.status(403));",
+              "pm.test('T12 code SELF_ACTION_FORBIDDEN', () => pm.expect(pm.response.json().error.code).to.eql('SELF_ACTION_FORBIDDEN'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{umToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"locked\"}"
+        },
+        "url": "{{baseUrl}}/users/{{umUserId}}"
+      }
+    },
+    {
+      "name": "T13a - PUT /users/:id/roles/<auditor> (1st) -> 204",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T13a status 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{umToken}}" }],
+        "url": "{{baseUrl}}/users/{{createdUserId}}/roles/{{audRoleId}}"
+      }
+    },
+    {
+      "name": "T13b - PUT /users/:id/roles/<auditor> (2nd idempotent) -> 204",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T13b status 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{umToken}}" }],
+        "url": "{{baseUrl}}/users/{{createdUserId}}/roles/{{audRoleId}}"
+      }
+    },
+    {
+      "name": "T14 - PUT /users/:id/roles/<super-admin> -> 403 PRIVILEGE_ESCALATION",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T14 status 403', () => pm.response.to.have.status(403));",
+              "pm.test('T14 code PRIVILEGE_ESCALATION', () => pm.expect(pm.response.json().error.code).to.eql('PRIVILEGE_ESCALATION'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{umToken}}" }],
+        "url": "{{baseUrl}}/users/{{createdUserId}}/roles/{{saRoleId}}"
+      }
+    },
+    {
+      "name": "T15a - Remove user-manager from A -> 204",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T15a status 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{saToken}}" }],
+        "url": "{{baseUrl}}/users/{{aUserId}}/roles/{{umRoleId}}"
+      }
+    },
+    {
+      "name": "T15b - A calls GET /users immediately -> 403",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T15b status 403', () => pm.response.to.have.status(403));",
+              "pm.test('T15b code FORBIDDEN', () => pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{aToken}}" }],
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "T15c - Restore user-manager to A -> 204",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T15c restore 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{saToken}}" }],
+        "url": "{{baseUrl}}/users/{{aUserId}}/roles/{{umRoleId}}"
+      }
+    },
+    {
+      "name": "T16 - DELETE /users/:id by user-manager -> 403 FORBIDDEN",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T16 status 403', () => pm.response.to.have.status(403));",
+              "pm.test('T16 code FORBIDDEN', () => pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{umToken}}" }],
+        "url": "{{baseUrl}}/users/{{createdUserId}}"
+      }
+    },
+    {
+      "name": "T17a - DELETE /users/:id by super-admin -> 204",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T17a status 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{saToken}}" }],
+        "url": "{{baseUrl}}/users/{{createdUserId}}"
+      }
+    },
+    {
+      "name": "T17b - GET deleted user -> 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T17b status 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{saToken}}" }],
+        "url": "{{baseUrl}}/users/{{createdUserId}}"
+      }
+    },
+    {
+      "name": "T17c - Login deleted user -> 401",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T17c status 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"grantType\":\"password\",\"email\":\"postman.test@sis.hust.edu.vn\",\"password\":\"{{seedPassword}}\"}"
+        },
+        "url": "{{baseUrl}}/auth/tokens"
+      }
+    },
+    {
+      "name": "T18 - GET /users/abc -> 404 USER_NOT_FOUND",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T18 status 404', () => pm.response.to.have.status(404));",
+              "pm.test('T18 code USER_NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('USER_NOT_FOUND'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{saToken}}" }],
+        "url": "{{baseUrl}}/users/abc"
+      }
+    },
+    {
+      "name": "T19 - POST /roles duplicate code -> 409 ROLE_CODE_EXISTS",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T19 status 409', () => pm.response.to.have.status(409));",
+              "pm.test('T19 code ROLE_CODE_EXISTS', () => pm.expect(pm.response.json().error.code).to.eql('ROLE_CODE_EXISTS'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{saToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"tro-giang\",\"name\":\"Trùng mã\",\"permissions\":[\"users:read\"]}"
+        },
+        "url": "{{baseUrl}}/roles"
+      }
+    },
+    {
+      "name": "T20 - PUT /roles/<member>/permissions -> 409 SYSTEM_ROLE_PROTECTED",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T20 status 409', () => pm.response.to.have.status(409));",
+              "pm.test('T20 code SYSTEM_ROLE_PROTECTED', () => pm.expect(pm.response.json().error.code).to.eql('SYSTEM_ROLE_PROTECTED'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{saToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"permissions\":[\"users:read\"]}"
+        },
+        "url": "{{baseUrl}}/roles/{{memRoleId}}/permissions"
+      }
+    },
+    {
+      "name": "T21 - DELETE /roles/<role in use> -> 409 ROLE_IN_USE",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T21 status 409', () => pm.response.to.have.status(409));",
+              "pm.test('T21 code ROLE_IN_USE', () => pm.expect(pm.response.json().error.code).to.eql('ROLE_IN_USE'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{saToken}}" }],
+        "url": "{{baseUrl}}/roles/{{troGiangRoleId}}"
+      }
+    },
+    {
+      "name": "T22 - PUT /roles/:id/permissions unknown -> 400 PERMISSION_NOT_FOUND",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T22 status 400', () => pm.response.to.have.status(400));",
+              "pm.test('T22 code PERMISSION_NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('PERMISSION_NOT_FOUND'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{saToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"permissions\":[\"users:fly\"]}"
+        },
+        "url": "{{baseUrl}}/roles/{{troGiangRoleId}}/permissions"
+      }
+    },
+    {
+      "name": "T23 - Spoof X-User-Role header -> 403 FORBIDDEN",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T23 status 403', () => pm.response.to.have.status(403));",
+              "pm.test('T23 code FORBIDDEN', () => pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{memToken}}" },
+          { "key": "X-User-Role", "value": "admin" }
+        ],
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "T24 - POST /users malformed JSON -> 400 MALFORMED_JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('T24 status 400', () => pm.response.to.have.status(400));",
+              "pm.test('T24 code MALFORMED_JSON', () => pm.expect(pm.response.json().error.code).to.eql('MALFORMED_JSON'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{umToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ invalid json"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    }
+  ]
+}
