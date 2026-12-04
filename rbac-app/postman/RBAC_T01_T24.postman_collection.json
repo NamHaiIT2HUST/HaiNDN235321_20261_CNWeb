@@ -5,7 +5,7 @@
     "description": "Collection kiểm thử đầy đủ 24 test case bắt buộc T01-T24 cho bài tập Fullstack RBAC. Điền seedPassword (trùng với SEED_PASSWORD trên server) vào Collection Variables trước khi chạy."
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3001/api/v1" },
+    { "key": "baseUrl", "value": "https://it4409-rbac-api-ikm8.onrender.com/api/v1" },
     { "key": "seedPassword", "value": "" },
     { "key": "saToken", "value": "" },
     { "key": "umToken", "value": "" },
